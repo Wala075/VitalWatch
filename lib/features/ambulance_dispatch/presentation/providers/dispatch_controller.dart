@@ -312,11 +312,13 @@ class DispatchController extends ChangeNotifier {
     required LatLng position,
     required Gravite gravite,
     int? alerteId,
+    String? adresse,
   }) async {
     final ResultatDispatch r = await manager.creerDepuisAlerte(
       alerteId: alerteId,
       patientId: patientId,
       position: position,
+      adresse: adresse,
       gravite: gravite,
     );
     await rafraichir();

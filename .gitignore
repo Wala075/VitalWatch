@@ -59,3 +59,6 @@ app.*.map.json
 
 # Rapports de compilation Gradle (générés)
 /android/build/
+
+# Clé de l'API OMS ICD-11 (codes CIM-10, module 2) : ne jamais pousser
+/assets/config/icd_api.json

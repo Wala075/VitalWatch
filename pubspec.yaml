@@ -61,6 +61,21 @@ dependencies:
   # « help » entendu même écran verrouillé (service de premier plan Android)
   flutter_foreground_task: ^11.0.3
 
+  # Module 2 : Patients & Suivi vital
+  # (APIs REST WHO ICD-API et Open-Meteo via le package http ci-dessus ;
+  #  le Bluetooth de la montre est fourni par le module 3)
+  fl_chart: ^1.0.0                    # courbes jour / semaine / mois
+  flutter_local_notifications: ^19.4.2 # alertes locales
+  qr_flutter: ^4.1.0                  # fiche d'urgence en QR code
+  pdf: ^3.11.3                        # export PDF
+  # image : utilisé par pdf. flutter_local_notifications 19 impose xml 6, donc
+  # pdf 3.12 et archive 4.0.x ; image >= 4.11 a besoin d'un archive plus récent
+  # (erreur « decodeLazy »). On reste sur image 4.10.x.
+  image: ">=4.1.0 <4.11.0"
+  share_plus: ^13.3.1                 # partage CSV / PDF (13 : win32 6, comme health)
+  path_provider: ^2.1.5
+  url_launcher: ^6.3.2                # appel du contact d'urgence (fiche)
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
