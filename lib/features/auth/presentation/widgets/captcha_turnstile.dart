@@ -41,14 +41,6 @@ class CaptchaTurnstile extends StatelessWidget {
             ),
           ),
         ),
-        if (TurnstileConfig.modeTest)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              'Captcha en mode test',
-              style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
-            ),
-          ),
       ],
     );
   }

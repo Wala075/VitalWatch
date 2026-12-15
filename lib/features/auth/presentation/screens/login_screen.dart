@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/routing/app_routes.dart';
+import '../../../../core/services/session_persistante.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_text_field.dart';
@@ -26,6 +27,9 @@ class _LoginScreenState extends State<LoginScreen> {
   final AuthRepository _authRepository = LocalAuthRepository();
 
   bool _mdpVisible = false;
+
+  /// « Rester connecté aujourd'hui » (coché par défaut).
+  bool _resterConnecte = true;
   bool _chargement = false;
   String? _erreur;
 
@@ -59,6 +63,11 @@ class _LoginScreenState extends State<LoginScreen> {
         jetonCaptcha: _jetonCaptcha,
       );
       Session.utilisateur = utilisateur;
+      if (_resterConnecte) {
+        await SessionPersistante.memoriser(utilisateur);
+      } else {
+        await SessionPersistante.oublier();
+      }
       if (!mounted) return;
       Navigator.pushReplacementNamed(context, AppRoutes.home);
     } on AuthException catch (e) {
@@ -208,6 +217,23 @@ class _LoginScreenState extends State<LoginScreen> {
                                     onPressed:
                                         _chargement ? null : _motDePasseOublie,
                                     child: const Text('Mot de passe oublié ?'),
+                                  ),
+                                ),
+                                CheckboxListTile(
+                                  value: _resterConnecte,
+                                  onChanged: _chargement
+                                      ? null
+                                      : (bool? v) => setState(
+                                            () => _resterConnecte = v ?? true,
+                                          ),
+                                  controlAffinity: ListTileControlAffinity.leading,
+                                  contentPadding: EdgeInsets.zero,
+                                  dense: true,
+                                  title: const Text(
+                                    "Rester connecté aujourd'hui",
+                                  ),
+                                  subtitle: const Text(
+                                    'Pas besoin de vous reconnecter avant minuit',
                                   ),
                                 ),
                                 const SizedBox(height: 8),
