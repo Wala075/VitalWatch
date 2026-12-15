@@ -16,10 +16,19 @@ import '../../domain/saisie.dart';
 import '../widgets/elements_ui.dart';
 
 /// Ajout / modification d'un médicament du catalogue (admin).
+/// [codeBarresInitial] et [nomInitial] : préremplissage après un scan
+/// (le pharmacien crée la fiche d'une boîte non cataloguée).
 class MedicamentFormScreen extends StatefulWidget {
-  const MedicamentFormScreen({super.key, this.medicament});
+  const MedicamentFormScreen({
+    super.key,
+    this.medicament,
+    this.codeBarresInitial,
+    this.nomInitial,
+  });
 
   final Medicament? medicament;
+  final String? codeBarresInitial;
+  final String? nomInitial;
 
   @override
   State<MedicamentFormScreen> createState() => _MedicamentFormScreenState();
@@ -80,6 +89,13 @@ class _MedicamentFormScreenState extends State<MedicamentFormScreen> {
       _forme = m.forme;
       _categorie = m.categorie;
       _generique = m.generique;
+    } else {
+      // Préremplissage après scan d'une boîte non cataloguée.
+      _codeCtrl.text = widget.codeBarresInitial ?? '';
+      final String? nom = widget.nomInitial;
+      if (nom != null && nom.isNotEmpty) {
+        _nomCtrl.text = nom;
+      }
     }
   }
 

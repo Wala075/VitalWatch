@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../data/api/openfda_api.dart';
 import '../data/contrat_assurance_repository.dart';
 import '../data/ligne_ordonnance_repository.dart';
 import '../data/medicament_repository.dart';
@@ -34,12 +36,14 @@ class OrdonnanceManager {
     PriseRepository? prises,
     ContratAssuranceRepository? contrats,
     ServicePatients? patients,
+    OpenFdaApi? openfda,
   })  : _ordonnances = ordonnances ?? OrdonnanceRepository(),
         _lignes = lignes ?? LigneOrdonnanceRepository(),
         _medicaments = medicaments ?? MedicamentRepository(),
         _prises = prises ?? PriseRepository(),
         _contrats = contrats ?? ContratAssuranceRepository(),
-        _patients = patients ?? ServicePatients.instance;
+        _patients = patients ?? ServicePatients.instance,
+        _openfda = openfda ?? OpenFdaApi();
 
   final OrdonnanceRepository _ordonnances;
   final LigneOrdonnanceRepository _lignes;
@@ -47,6 +51,7 @@ class OrdonnanceManager {
   final PriseRepository _prises;
   final ContratAssuranceRepository _contrats;
   final ServicePatients _patients;
+  final OpenFdaApi _openfda;
 
   Future<Database> get _db => PrescriptionsSchema.database;
 
@@ -254,6 +259,17 @@ class OrdonnanceManager {
           }
         }
       }
+    }
+
+    // API openFDA : interactions signalées dans les notices FDA entre les
+    // médicaments de l'ordonnance. Avertissement seulement — jamais bloquant,
+    // jamais bloqué par une absence de réseau.
+    try {
+      avertissements.addAll(await _openfda.interactions([
+        for (final LigneDetail d in lignes) (libelle: d.medicament.libelle, dci: d.medicament.dci),
+      ]));
+    } catch (e) {
+      debugPrint('[OPENFDA] Contrôle ignoré : $e');
     }
     return ControleValidation(bloquants: bloquants, avertissements: avertissements);
   }

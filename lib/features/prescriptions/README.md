@@ -154,6 +154,10 @@ Prix, taux et plafonds : valeurs d'illustration, modifiables par l'admin.
 |---|---|---|
 | RxNorm (NLM, sans clé) | `data/api/rxnorm_api.dart` | `rxcui.json?name=` puis `related.json?tty=SCD` ; DCI française traduite (`dciAnglais`) |
 | Konnect (sandbox) | `data/api/konnect_api.dart` | `POST /payments/init-payment` (montant en millimes) → lien de paiement ; `GET /payments/{ref}` → statut |
+| UPCitemdb (sans clé) | `data/api/code_barres_api.dart` | `GET /prod/trial/lookup?upc=` ; le pharmacien scanne une boîte absente du catalogue → fiche préremplie |
+| openFDA (sans clé) | `data/api/openfda_api.dart` | `GET /drug/label.json` ; interactions entre médicaments à la validation (avertissement, jamais bloquant) |
+| Overpass (OpenStreetMap, sans clé) | `data/api/pharmacies_api.dart` | carte des pharmacies de toute la Tunisie ; liste enregistrée dans `assets/config/pharmacies_tunisie.json` si les serveurs sont en panne |
+| Nominatim (OpenStreetMap, sans clé) | `data/api/pharmacies_api.dart` | adresse du patient → position, pour trier par distance |
 
 Clés Konnect : copier `assets/config/konnect.example.json` en
 `assets/config/konnect.json` (ignoré par git) et le remplir, ou

@@ -49,6 +49,10 @@ dependencies:
   # QR code anti-fraude : affichage et scan par le pharmacien
   qr_flutter: ^4.1.0
   mobile_scanner: ^7.0.1
+  # Carte des pharmacies (OpenStreetMap) : mêmes lignes que le module 3,
+  # n'en garder qu'un exemplaire à l'intégration
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
   # Page de paiement Konnect (reste à charge)
   url_launcher: ^6.3.1
 

@@ -10,6 +10,8 @@ import '../../../domain/models/medicament.dart';
 import '../../../domain/regles_stock.dart';
 import '../../widgets/elements_ui.dart';
 import '../../widgets/graphiques.dart';
+import '../resultat_scan_screen.dart';
+import '../scan_medicament_screen.dart';
 
 /// Pharmacien : stock des médicaments (ruptures et stocks faibles d'abord),
 /// entrées de stock. Chaque délivrance retire les boîtes du stock.
@@ -57,6 +59,24 @@ class _StockTabState extends State<StockTab> {
     _charger();
   }
 
+  /// Scan du code-barres d'une boîte : identification puis fiche du médicament.
+  Future<void> _scanner() async {
+    final String? code = await Navigator.push<String>(
+      context,
+      MaterialPageRoute<String>(builder: (_) => const ScanMedicamentScreen()),
+    );
+    if (code == null || !mounted) {
+      return;
+    }
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (_) => ResultatScanScreen(code: code)),
+    );
+    if (mounted) {
+      _charger();
+    }
+  }
+
   Future<void> _entree(Medicament m) async {
     final int? boites = await showModalBottomSheet<int>(
       context: context,
@@ -83,7 +103,15 @@ class _StockTabState extends State<StockTab> {
       bottom: false,
       child: Column(
         children: [
-          const EnTetePage(surtitre: 'Pharmacie', titre: 'Stock'),
+          EnTetePage(
+            surtitre: 'Pharmacie',
+            titre: 'Stock',
+            trailing: IconButton(
+              tooltip: 'Scanner un médicament',
+              icon: const Icon(Icons.qr_code_scanner_rounded),
+              onPressed: _scanner,
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(

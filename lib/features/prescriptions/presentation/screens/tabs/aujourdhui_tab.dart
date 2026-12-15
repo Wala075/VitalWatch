@@ -11,6 +11,7 @@ import '../../../domain/prescriptions_exception.dart';
 import '../../../domain/traitement_manager.dart';
 import '../../widgets/elements_ui.dart';
 import '../../widgets/graphiques.dart';
+import '../pharmacies_screen.dart';
 
 /// Patient : planning du jour (cocher les prises), observance sur 7 jours,
 /// fin de stock et renouvellement.
@@ -124,6 +125,24 @@ class _AujourdhuiTabState extends State<AujourdhuiTab> {
                               : null,
                         ),
                       ),
+
+                    // API OpenStreetMap (sans clé) : pharmacies proches.
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      child: ListTile(
+                        leading: const Icon(Icons.local_pharmacy_outlined, color: AppColors.primary),
+                        title: const Text('Carte des pharmacies',
+                            style: TextStyle(fontWeight: FontWeight.w700)),
+                        subtitle: const Text('Toute la Tunisie · les plus proches de chez vous'),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => Navigator.push<void>(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => PharmaciesScreen(patientId: widget.patientId),
+                          ),
+                        ),
+                      ),
+                    ),
 
                     // Planning du jour.
                     Row(
