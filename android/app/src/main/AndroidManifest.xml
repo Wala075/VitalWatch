@@ -21,6 +21,10 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Module 2 : vibration des notifications d'alerte -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Module 4 : téléconsultation vidéo dans l'app (caméra + micro) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application
         android:label="VitalWatch"
         android:name="${applicationName}"
