@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/widgets/placeholder_view.dart';
 import '../../../../models/utilisateur.dart';
 import '../../../../shared_providers/session.dart';
+import '../../../staff_management/presentation/widgets/profil_sheet.dart';
 import '../../domain/prescriptions_permissions.dart';
 import '../widgets/ui_commun.dart';
 import 'tabs/apci_cnam_tab.dart';
@@ -148,6 +149,14 @@ class _PrescriptionsScreenState extends State<PrescriptionsScreen> {
     }
     final int index = _onglet < onglets.length ? _onglet : 0;
 
+    // Écran d'accueil du compte (pharmacien) : pas de retour possible, donc
+    // un onglet « Compte » donne accès au profil et à la déconnexion.
+    final bool racine = !Navigator.of(context).canPop();
+    final List<NavItem> items = [
+      for (final _Onglet o in onglets) o.item,
+      if (racine) const NavItem(Icons.person_rounded, 'Compte'),
+    ];
+
     // Seul l'onglet affiché est construit : ses données sont rechargées
     // à chaque fois qu'on y revient.
     return Scaffold(
@@ -158,12 +167,18 @@ class _PrescriptionsScreenState extends State<PrescriptionsScreen> {
           child: onglets[index].construire(ValueKey<int>(index)),
         ),
       ),
-      bottomNavigationBar: onglets.length < 2
+      bottomNavigationBar: items.length < 2
           ? null
           : FloatingNavBar(
-              items: [for (final _Onglet o in onglets) o.item],
+              items: items,
               index: index,
-              onTap: (int i) => setState(() => _onglet = i),
+              onTap: (int i) {
+                if (i >= onglets.length) {
+                  showProfilSheet(context);
+                  return;
+                }
+                setState(() => _onglet = i);
+              },
             ),
     );
   }
