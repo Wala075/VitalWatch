@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import '../core/services/session_persistante.dart';
 import '../models/utilisateur.dart';
 
 /// Session utilisateur globale.
@@ -9,7 +12,9 @@ class Session {
 
   static bool get estConnecte => utilisateur != null;
 
+  /// Déconnexion : efface aussi la connexion mémorisée pour aujourd'hui.
   static void fermer() {
     utilisateur = null;
+    unawaited(SessionPersistante.oublier());
   }
 }
