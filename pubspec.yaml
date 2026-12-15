@@ -76,6 +76,14 @@ dependencies:
   path_provider: ^2.1.5
   url_launcher: ^6.3.2                # appel du contact d'urgence (fiche)
 
+  # Module 5 : Ordonnances & Assurance
+  # (pdf, qr_flutter, url_launcher, flutter_map et latlong2 sont déjà déclarés
+  # plus haut par les modules 2 et 3)
+  # Aperçu / impression / partage du PDF de l'ordonnance
+  printing: ^5.13.4
+  # QR code anti-fraude : scan par le pharmacien
+  mobile_scanner: ^7.0.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
