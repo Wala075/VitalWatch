@@ -50,3 +50,4 @@ app.*.map.json
 # Clés EmailJS (ne jamais pousser)
 /emailjs.json
 /assets/config/emailjs.json
+/assets/config/icd_api.json

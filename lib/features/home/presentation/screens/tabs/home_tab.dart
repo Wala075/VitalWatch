@@ -8,9 +8,10 @@ import '../../../../../models/utilisateur.dart';
 import '../../../../../shared_providers/session.dart';
 import '../../../data/demo_data.dart';
 import '../../../data/demo_store.dart';
+import '../../../../patient_monitoring/presentation/controllers/suivi_direct_controller.dart';
+import '../../../../patient_monitoring/presentation/widgets/resume_accueil.dart';
 import '../../widgets/countdown_chip.dart';
 import '../../widgets/doctor_avatar.dart';
-import '../../widgets/ecg_painter.dart';
 import '../../widgets/page_title.dart';
 import '../doctor_detail_screen.dart';
 
@@ -89,6 +90,8 @@ class _HomeTabState extends State<HomeTab> {
                   ),
                   onTap: () {
                     Navigator.pop(ctx);
+                    // Coupe la montre / le suivi en direct du compte sortant.
+                    SuiviDirectController.instance.arreter();
                     Session.fermer();
                     Navigator.pushNamedAndRemoveUntil(
                       context,
@@ -133,9 +136,10 @@ class _HomeTabState extends State<HomeTab> {
               const SizedBox(height: 12),
               _specialites(),
               const SizedBox(height: 24),
-              const SectionHeader(titre: "Votre santé aujourd'hui"),
+              // Données réelles du suivi vital selon le rôle (module 2).
+              SectionHeader(titre: ResumeSanteAccueil.titre()),
               const SizedBox(height: 12),
-              _santeDuJour(),
+              ResumeSanteAccueil(onOuvrir: () => _store.allerA(3)),
               const SizedBox(height: 24),
               SectionHeader(
                 titre: 'Meilleurs médecins',
@@ -395,119 +399,6 @@ class _HomeTabState extends State<HomeTab> {
   }
 
   // --------------------------------------------------------- santé du jour
-  Widget _santeDuJour() {
-    return SizedBox(
-      height: 150,
-      child: Row(
-        children: [
-          Expanded(
-            child: _CarteMesure(
-              icon: Icons.favorite_rounded,
-              couleur: AppColors.danger,
-              titre: 'Cœur',
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        '72',
-                        style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
-                      ),
-                      SizedBox(width: 4),
-                      Padding(
-                        padding: EdgeInsets.only(bottom: 4),
-                        child: Text(
-                          'bpm',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const Spacer(),
-                  SizedBox(
-                    height: 30,
-                    width: double.infinity,
-                    child: CustomPaint(
-                      painter: EcgPainter(couleur: AppColors.danger, epaisseur: 1.6),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          const Expanded(
-            child: _CarteMesure(
-              icon: Icons.directions_walk_rounded,
-              couleur: AppColors.primary,
-              titre: 'Pas',
-              child: Center(
-                child: SizedBox(
-                  width: 72,
-                  height: 72,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      SizedBox.expand(
-                        child: CircularProgressIndicator(
-                          value: 0.72,
-                          strokeWidth: 7,
-                          strokeCap: StrokeCap.round,
-                          backgroundColor: AppColors.surfaceGrey,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                      Text(
-                        '7.2k',
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: _CarteMesure(
-              icon: Icons.bedtime_rounded,
-              couleur: AppColors.indigo,
-              titre: 'Sommeil',
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    '7.3h',
-                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
-                  ),
-                  const Text(
-                    'Bon',
-                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
-                  ),
-                  const Spacer(),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: const LinearProgressIndicator(
-                      value: 0.85,
-                      minHeight: 6,
-                      backgroundColor: AppColors.surfaceGrey,
-                      color: AppColors.indigo,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // ------------------------------------------------------ meilleurs médecins
   Widget _meilleursMedecins() {
     final List<DemoDoctor> top = List<DemoDoctor>.of(DemoData.medecins)
@@ -690,55 +581,6 @@ class _Pastille extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CarteMesure extends StatelessWidget {
-  const _CarteMesure({
-    required this.icon,
-    required this.couleur,
-    required this.titre,
-    required this.child,
-  });
-
-  final IconData icon;
-  final Color couleur;
-  final String titre;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon, size: 16, color: couleur),
-              const SizedBox(width: 4),
-              Flexible(
-                child: Text(
-                  titre,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Expanded(child: child),
         ],
       ),
     );

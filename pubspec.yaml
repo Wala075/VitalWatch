@@ -42,6 +42,17 @@ dependencies:
   # Envoi des identifiants par mail (API REST EmailJS)
   http: ^1.6.0
 
+  # Module 2 : Patients & Suivi vital
+  # (APIs REST WHO ICD-API et Open-Meteo via le package http ci-dessus ;
+  #  le Bluetooth de la montre est fourni par le module 3)
+  fl_chart: ^1.0.0                    # courbes jour / semaine / mois
+  flutter_local_notifications: ^19.4.2 # alertes locales
+  qr_flutter: ^4.1.0                  # fiche d'urgence en QR code
+  pdf: ^3.11.3                        # export PDF
+  share_plus: ^11.1.0                 # partage CSV / PDF
+  path_provider: ^2.1.5
+  url_launcher: ^6.3.2                # appel du contact d'urgence (fiche)
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
