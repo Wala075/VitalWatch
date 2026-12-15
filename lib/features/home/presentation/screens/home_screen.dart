@@ -4,14 +4,16 @@ import '../../data/demo_store.dart';
 import '../../../../core/widgets/app_background.dart';
 import '../../../../core/widgets/floating_nav_bar.dart';
 import '../../../ambulance_dispatch/presentation/screens/ambulance_dispatch_screen.dart';
+import '../../../patient_monitoring/presentation/screens/patient_monitoring_screen.dart';
 import 'tabs/doctors_tab.dart';
-import 'tabs/health_tab.dart';
 import 'tabs/home_tab.dart';
 import 'tabs/schedule_tab.dart';
 
 /// Espace PATIENT : Accueil, Médecins, Planning, Santé, SOS avec barre de
-/// navigation flottante. (Le personnel a son propre espace : module 1.)
-/// SOS (module 3) : ambulance, alerte vocale « help » et montre cardiaque.
+/// navigation flottante. (Le personnel a son propre espace : module 1, avec
+/// la tuile « Suivi vital » vers le module 2.)
+/// - Santé (module 2) : suivi vital réel du patient, alimenté par sa montre.
+/// - SOS (module 3) : ambulance, alerte vocale « help » et montre cardiaque.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -47,7 +49,8 @@ class _HomeScreenState extends State<HomeScreen> {
       const HomeTab(),
       const DoctorsTab(),
       const ScheduleTab(),
-      const HealthTab(),
+      // Module 2 : suivi vital réel du patient connecté.
+      const _OngletEmbarque(child: PatientMonitoringScreen(embarque: true)),
       // Module 3 : SOS (ambulance, alerte vocale, montre cardiaque).
       const AmbulanceDispatchScreen(),
     ];
@@ -79,6 +82,28 @@ class _HomeScreenState extends State<HomeScreen> {
         items: items,
         index: index,
         onTap: (int i) => _store.allerA(i),
+      ),
+    );
+  }
+}
+
+/// Écran complet (avec sa propre AppBar) affiché comme onglet : il s'arrête
+/// au-dessus de la barre de navigation flottante pour que rien ne soit masqué
+/// (boutons flottants, bas des listes).
+class _OngletEmbarque extends StatelessWidget {
+  const _OngletEmbarque({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final double bas = MediaQuery.paddingOf(context).bottom;
+    return Padding(
+      padding: EdgeInsets.only(bottom: bas),
+      child: MediaQuery.removePadding(
+        context: context,
+        removeBottom: true,
+        child: child,
       ),
     );
   }

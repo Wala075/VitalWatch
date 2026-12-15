@@ -29,7 +29,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>VitalWatch écoute « help » ou « au secours » pour envoyer une ambulance.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>VitalWatch utilise l'appareil photo pour scanner la carte d'identité d'un patient.</string>
+	<string>VitalWatch utilise l'appareil photo pour scanner la carte d'identité d'un patient et le QR code des ordonnances.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>VitalWatch lit une photo de la carte d'identité pour remplir le dossier du patient.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
@@ -59,6 +59,10 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>tel</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
