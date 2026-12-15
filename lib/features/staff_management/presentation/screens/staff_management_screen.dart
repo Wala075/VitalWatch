@@ -5,6 +5,7 @@ import '../../../../core/widgets/floating_nav_bar.dart';
 import '../../../../core/widgets/placeholder_view.dart';
 import '../../../../models/utilisateur.dart';
 import '../../../../shared_providers/session.dart';
+import '../../../appointments/presentation/widgets/appel_urgent_watcher.dart';
 import 'tabs/accueil_tab.dart';
 import 'tabs/personnel_tab.dart';
 import 'tabs/patients_tab.dart';
@@ -47,10 +48,14 @@ class _StaffManagementScreenState extends State<StaffManagementScreen> {
 
     return Scaffold(
       extendBody: true,
-      body: AppBackground(
-        child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          child: page,
+      // Module 4 : un médecin reçoit ici les appels urgents de ses patients
+      // (écran d'appel entrant, « Répondre » ouvre la visio).
+      body: AppelUrgentWatcher(
+        child: AppBackground(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            child: page,
+          ),
         ),
       ),
       bottomNavigationBar: FloatingNavBar(

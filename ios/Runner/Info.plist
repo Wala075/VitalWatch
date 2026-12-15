@@ -27,9 +27,9 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>VitalWatch utilise votre position pour envoyer une ambulance (SOS) et suivre les interventions.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>VitalWatch écoute « help » ou « au secours » pour envoyer une ambulance.</string>
+	<string>VitalWatch écoute « help » ou « au secours » pour envoyer une ambulance, et utilise le micro pendant les téléconsultations.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>VitalWatch utilise l'appareil photo pour scanner la carte d'identité d'un patient et le QR code des ordonnances.</string>
+	<string>VitalWatch utilise l'appareil photo pour scanner la carte d'identité d'un patient, le QR code des ordonnances et pour les téléconsultations vidéo.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>VitalWatch lit une photo de la carte d'identité pour remplir le dossier du patient.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
