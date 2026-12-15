@@ -7,6 +7,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   flutter_blue_plus_winrt
   flutter_inappwebview_windows
   geolocator_windows
+  permission_handler_windows
   printing
   share_plus
   speech_to_text_windows

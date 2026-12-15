@@ -80,9 +80,21 @@ dependencies:
   # (pdf, qr_flutter, url_launcher, flutter_map et latlong2 sont déjà déclarés
   # plus haut par les modules 2 et 3)
   # Aperçu / impression / partage du PDF de l'ordonnance
-  printing: ^5.13.4
+  printing: ^5.14.2
   # QR code anti-fraude : scan par le pharmacien
   mobile_scanner: ^7.0.1
+
+  # Module 4 : Rendez-vous & Téléconsultation
+  # (url_launcher, pdf et printing sont déjà déclarés plus haut par les
+  # modules 2 et 5 : Jitsi, Google Calendar et compte-rendu PDF les utilisent)
+  webview_flutter: ">=4.10.0 <6.0.0"          # appel vidéo Jitsi DANS l'app
+  webview_flutter_android: ">=4.0.0 <6.0.0"   # son/vidéo automatiques dans la WebView
+  permission_handler: 11.4.0                  # caméra + micro (version figée : les suivantes exigent Android SDK 37)
+
+# Module 4 : la dernière version de permission_handler_android exige
+# compileSdk 37, non supporté par notre Android Gradle Plugin 9.1 (max 36).
+dependency_overrides:
+  permission_handler_android: 12.1.0
 
 dev_dependencies:
   flutter_test:

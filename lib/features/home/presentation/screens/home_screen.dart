@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../../models/utilisateur.dart';
+import '../../../../shared_providers/session.dart';
+import '../../../appointments/presentation/screens/tabs/rdv_patient_tab.dart';
+import '../../../appointments/presentation/widgets/appel_urgent_watcher.dart';
 import '../../data/demo_store.dart';
 import '../../../../core/widgets/app_background.dart';
 import '../../../../core/widgets/floating_nav_bar.dart';
@@ -13,6 +17,8 @@ import 'tabs/schedule_tab.dart';
 /// navigation flottante. (Le personnel a son propre espace : module 1, avec
 /// la tuile « Suivi vital » vers le module 2.)
 /// - Santé (module 2) : suivi vital réel du patient, alimenté par sa montre.
+/// - Planning (module 4) : vrais rendez-vous du patient (présentiel / visio,
+///   demande urgente), avec les notifications « nouveau rendez-vous ».
 /// - SOS (module 3) : ambulance, alerte vocale « help » et montre cardiaque.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -45,10 +51,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final Utilisateur? u = Session.utilisateur;
+    final bool patient = u != null && u.role == Role.patient;
     final List<Widget> pages = [
       const HomeTab(),
       const DoctorsTab(),
-      const ScheduleTab(),
+      // Module 4 : rendez-vous réels du patient connecté.
+      if (patient) RdvPatientTab(utilisateur: u) else const ScheduleTab(),
       // Module 2 : suivi vital réel du patient connecté.
       const _OngletEmbarque(child: PatientMonitoringScreen(embarque: true)),
       // Module 3 : SOS (ambulance, alerte vocale, montre cardiaque).
@@ -60,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
       NavItem(
         Icons.calendar_month_rounded,
         'Planning',
-        badge: _store.aVenir.length,
+        badge: patient ? 0 : _store.aVenir.length,
       ),
       const NavItem(Icons.monitor_heart_rounded, 'Santé'),
       const NavItem(Icons.emergency_rounded, 'SOS'),
@@ -69,13 +78,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       extendBody: true,
-      body: AppBackground(
-        child: IndexedStack(
-          index: index,
-          children: [
-            for (int i = 0; i < pages.length; i++)
-              TickerMode(enabled: i == index, child: pages[i]),
-          ],
+      // Module 4 : notification « nouveau rendez-vous » pris pour le patient.
+      body: AppelUrgentWatcher(
+        child: AppBackground(
+          child: IndexedStack(
+            index: index,
+            children: [
+              for (int i = 0; i < pages.length; i++)
+                TickerMode(enabled: i == index, child: pages[i]),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: FloatingNavBar(
